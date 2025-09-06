@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Params</title>
+</head>
+<body>
+  <h1>Teste de Query Params</h1>
+  <div id="output"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    // Pega todos os possíveis params
+    const id_click = params.get("id_click");
+    const click_auth = params.get("click_auth");
+    const id_campaign_taboola = params.get("id_campaign_taboola");
+    const id_site = params.get("id_site");
+    const id_ad = params.get("id_ad");
+
+    const step_1 = params.get("step_1");
+    const step_2 = params.get("step_2");
+    const step_3 = params.get("step_3");
+    const checkout = params.get("checkout");
+
+    let output = "";
+    if (id_click) output += `id_click: ${id_click}\n`;
+    if (click_auth) output += `click_auth: ${click_auth}\n`;
+    if (id_campaign_taboola) output += `id_campaign_taboola: ${id_campaign_taboola}\n`;
+    if (id_site) output += `id_site: ${id_site}\n`;
+    if (id_ad) output += `id_ad: ${id_ad}\n`;
+
+    if (step_1) output += `step_1: ${step_1}\n`;
+    if (step_2) output += `step_2: ${step_2}\n`;
+    if (step_3) output += `step_3: ${step_3}\n`;
+    if (checkout) output += `checkout: ${checkout}\n`;
+
+    document.getElementById("output").innerText = output.trim();
+  </script>
+</body>
+</html>
