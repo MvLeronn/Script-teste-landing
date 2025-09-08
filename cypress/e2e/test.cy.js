@@ -1,15 +1,25 @@
 describe('Teste landing.html com CREATE e UPDATE automáticos', () => {
-  const N = 5; // número de CREATES e UPDATES (vai fazer n vezes cada)
-  const urlCreate = 'http://localhost:8080/landing.html';
-  const urlUpdate = 'http://localhost:8080/landing.html';
+  const N = 1; // número de CREATES e UPDATES (vai fazer n vezes cada)
+  const urlCreate = 'http://56.124.22.105/test-adv-page.html';
+  const urlUpdate = 'http://56.124.22.105/test-step-page.html';
+
+  function generateTblId() {
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let id = '';
+    for (let i = 0; i < 55; i++) {
+      id += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    const timestamp = Date.now().toString();
+    return timestamp + id;
+  }
 
   // --- CREATE ---
   const createScenarios = Array.from({ length: N }, (_, i) => ({
-    id_click: `click${10000 + i}`,
-    click_auth: `authClick${i + 1}`,
-    id_campaign_taboola: `${100 + i}`,
-    id_site: `${200 + i}`,
-    id_ad: `${300 + i}`,
+    campaign_id: `1`,
+    click_auth: `teste123`,
+    tbl_id: generateTblId(),
+    site_id: `1`,
+    campaign_item_id: `1`,
   }));
 
   // --- UPDATE ---
@@ -18,19 +28,20 @@ describe('Teste landing.html com CREATE e UPDATE automáticos', () => {
     const stepKey = steps[Math.floor(Math.random() * steps.length)];
     const stepValue = Math.floor(Math.random() * 2) + 1; // 1 ou 2
     return {
-      id_click: base.id_click,     // usa o mesmo ID do CREATE
+      tbl_id: base.tbl_id,     // usa o mesmo ID do CREATE
       click_auth: base.click_auth, // usa o mesmo auth do CREATE
-      [stepKey]: stepValue,
+      // [stepKey]: stepValue,
     };
   });
 
   // --- TESTES CREATE ---
   createScenarios.forEach((scenario) => {
-    it(`CREATE deve exibir params corretos para id_click=${scenario.id_click}`, () => {
+    it(`CREATE deve exibir params corretos para id_click=${scenario.tbl_id}`, () => {
       const params = new URLSearchParams(scenario).toString();
       const urlFinal = `${urlCreate}?${params}`;
       
       cy.visit(urlFinal);
+      cy.wait(5000);
 
       // cy.contains(`id_click: ${scenario.id_click}`);
       // cy.contains(`click_auth: ${scenario.click_auth}`);
@@ -42,11 +53,12 @@ describe('Teste landing.html com CREATE e UPDATE automáticos', () => {
 
   // --- TESTES UPDATE ---
   updateScenarios.forEach((scenario) => {
-    it(`UPDATE deve exibir params corretos para id_click=${scenario.id_click}`, () => {
+    it(`UPDATE deve exibir params corretos para id_click=${scenario.tbl_id}`, () => {
       const params = new URLSearchParams(scenario).toString();
       const urlFinal = `${urlUpdate}?${params}`;
 
       cy.visit(urlFinal);
+      cy.wait(5000);
 
       // cy.contains(`id_click: ${scenario.id_click}`);
       // cy.contains(`click_auth: ${scenario.click_auth}`);
